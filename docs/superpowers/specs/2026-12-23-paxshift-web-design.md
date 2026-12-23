@@ -91,12 +91,14 @@ Wordmark a la izquierda; Services, Experience, How we work y "Let's talk" agrupa
 
 ### Hero
 
-- **Escritorio:** composición asimétrica. Texto en las primeras cinco columnas; la fotografía ocupa el resto, sangra hasta el borde derecho y tiene recorte orgánico en su borde izquierdo.
-- **Móvil:** composición propia. Primero el texto y los CTA; después la fotografía a todo el ancho, con el recorte orgánico en su borde superior y el encuadre centrado en el rostro, las manos y la tablet.
-- **Recorte:** `clip-path` con una forma SVG en unidades relativas, para que escale con la imagen. `object-position` se ajusta por ancho.
-- **Línea coral:** recorrido curvo con un punto, decorativo. SVG con `aria-hidden`, sin eventos de puntero, por detrás del texto y sin cruzarlo.
-- **Tagline:** "Making travel feel effortless." aparece en el Hero, como en el mockup y el brief.
-- **Carga:** `<Picture>` en AVIF y WebP con `priority`.
+Revisión del 23/12/2026, noche: se abandona la composición de dos columnas. El Hero recupera la escala editorial de la referencia tipográfica suiza.
+
+- **Escritorio:** el H1 ocupa el ancho completo. Debajo, en una fila, van la audiencia, la descripción, los CTA y el tagline. Las fotografías van debajo, no al costado del texto.
+- **Fotografías:** la foto horizontal de la laptop con interfaz ilustrativa y el retrato vertical se superponen. El retrato conserva rostro, manos y tablet.
+- **Móvil:** composición propia. Primero el texto y los CTA; después la interfaz a todo el ancho y el retrato superpuesto sobre su borde inferior.
+- **Línea coral:** recorre las fotografías y las conecta. SVG con `aria-hidden`, sin eventos de puntero. No cruza el texto.
+- **Copy:** se mantiene íntegro el copy comercial aprobado.
+- **Carga:** `<Picture>` en AVIF y WebP. El retrato usa `priority`.
 
 ### Color
 

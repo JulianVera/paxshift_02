@@ -44,6 +44,16 @@ test.describe("hero", () => {
       .toBeGreaterThan(0);
   });
 
+  test("shows an illustrative digital interface beside the photograph", async ({ page }) => {
+    const image = page
+      .getByRole("main")
+      .getByRole("img", { name: "Laptop showing an illustrative flight search interface" });
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+      .toBeGreaterThan(0);
+  });
+
   test("shows the brand tagline", async ({ page }) => {
     await expect(page.getByRole("main").getByText("Making travel feel effortless.")).toBeVisible();
   });
