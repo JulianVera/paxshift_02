@@ -40,6 +40,74 @@ test.describe("hero", () => {
   });
 });
 
+test.describe("business areas", () => {
+  const areas = [
+    {
+      name: "Online sales & booking",
+      teams: "For commercial and e-commerce teams",
+      copy: "Design clearer search, booking and purchase experiences aligned with your airline's commercial needs.",
+      work: [
+        "Flight search and booking flows",
+        "Fare and ancillary presentation",
+        "Destination and campaign pages",
+      ],
+    },
+    {
+      name: "Passenger self-service",
+      teams: "For digital channel and customer experience teams",
+      copy: "Make it easier for passengers to manage their journeys, access information and complete common tasks.",
+      work: [
+        "Manage-booking journeys",
+        "Check-in experiences",
+        "Travel information and service updates",
+      ],
+    },
+    {
+      name: "Airline operations",
+      teams: "For operations and customer service teams",
+      copy: "Build web applications that help airline teams work with the right information and simpler workflows.",
+      work: [
+        "Staff-facing web applications",
+        "Operational dashboards",
+        "Customer service tools",
+      ],
+    },
+  ];
+
+  test("introduces where Paxshift helps airlines", async ({ page }) => {
+    const services = page.locator("section#services");
+    await expect(services.getByRole("heading", { level: 2 })).toHaveText("Where we help airlines");
+    await expect(
+      services.getByText(
+        "We design and build websites and web applications for the teams that sell, serve and operate.",
+      ),
+    ).toBeVisible();
+  });
+
+  test("presents the three areas in the brief's order", async ({ page }) => {
+    await expect(
+      page.locator("section#services").getByRole("heading", { level: 3 }),
+    ).toHaveText(areas.map(({ name }) => name));
+  });
+
+  for (const area of areas) {
+    test(`explains ${area.name} for its teams`, async ({ page }) => {
+      const article = page
+        .locator("section#services article")
+        .filter({ has: page.getByRole("heading", { level: 3, name: area.name }) });
+      await expect(article.getByText(area.teams)).toBeVisible();
+      await expect(article.getByText(area.copy)).toBeVisible();
+      await expect(article.getByRole("listitem")).toHaveText(area.work);
+    });
+  }
+
+  test("contains no links or buttons", async ({ page }) => {
+    const services = page.locator("section#services");
+    await expect(services).toBeAttached();
+    await expect(services.locator("a, button")).toHaveCount(0);
+  });
+});
+
 test.describe("page foundation", () => {
   test("declares English and the page title", async ({ page }) => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");

@@ -1,9 +1,11 @@
 ---
 import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BusinessAreas from "../sections/BusinessAreas.astro";
 import Hero from "../sections/Hero.astro";
 ---
 
 <BaseLayout title={site.seo.title} description={site.seo.description}>
   <Hero />
+  <BusinessAreas />
 </BaseLayout>
