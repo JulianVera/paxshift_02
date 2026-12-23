@@ -1,0 +1,108 @@
+---
+import ButtonLink from "../components/ButtonLink.astro";
+---
+
+<section class="grid hero">
+  <h1>Better digital channels for airlines.</h1>
+  <div class="intro">
+    <p class="audience">Digital design & development for airlines</p>
+    <p class="description">
+      We design and build websites and web applications for online sales, passenger self-service and
+      airline operations.
+    </p>
+    <div class="actions">
+      <ButtonLink href="#contact" variant="primary">Let's talk</ButtonLink>
+      <ButtonLink href="#services" variant="secondary">See our services</ButtonLink>
+    </div>
+  </div>
+  <!-- Provisional: replaced by a licensed aviation image without airline branding. -->
+  <div class="visual" data-hero-visual aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    row-gap: var(--space-4);
+    padding-top: var(--space-4);
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+    font-size: var(--text-h1);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+  }
+
+  .audience {
+    font-weight: 700;
+  }
+
+  .description {
+    margin-top: var(--space-2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .visual {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    width: calc(100% + 2 * var(--page-margin));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: calc(-1 * var(--page-margin));
+    background: #e9edf0;
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      row-gap: var(--space-5);
+      padding-top: var(--space-5);
+    }
+
+    .intro {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1 / span 3;
+    }
+
+    .actions {
+      margin-top: var(--space-5);
+    }
+
+    .visual {
+      grid-column: 4 / -1;
+      width: calc(100% + var(--page-margin));
+      aspect-ratio: 1;
+      margin-inline: 0 calc(-1 * var(--page-margin));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .intro {
+      grid-column: 1 / span 4;
+    }
+
+    .description {
+      max-width: 24rem;
+      font-size: var(--text-lead);
+      line-height: 1.35;
+    }
+
+    .visual {
+      grid-column: 5 / -1;
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      margin-inline: 0;
+    }
+  }
+</style>

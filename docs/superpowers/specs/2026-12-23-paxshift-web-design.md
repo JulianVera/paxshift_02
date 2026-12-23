@@ -3,6 +3,7 @@
 **Fecha:** 23/12/2026
 **Fuente:** `PAXSHIFT_WEB_BRIEF.md` v0.3. Si hay contradicción, prevalece el brief.
 **Decisiones aprobadas por Julián:** dirección editorial suiza, stack y arquitectura, plan por fases, CTA secundario "See our services".
+**Aprobado después:** contenido de Business areas, Hero con recurso visual aéreo protagonista, composición abierta para Business areas e inicio de la fase 1.
 **Decisión descartada por Julián:** el concepto "One flight, seen from three sides" y el vuelo ficticio. Las tres áreas son ámbitos de intervención de Paxshift. Business areas sigue la dirección editorial "Where we help airlines".
 
 ## 1. Objetivo
@@ -108,7 +109,7 @@ Referencias entregadas por Julián el 23/12/2026: una fotografía de un avión s
 
 Se usa el copy de la sección 4.2 del brief sin cambios, salvo "See our services" en lugar de "Explore our work".
 
-Textos nuevos, **a validar por Julián**:
+Textos nuevos. Julián aprobó los de Business areas como propuesta comercial inicial; el resto queda **a validar**:
 
 | Lugar | Texto |
 |---|---|

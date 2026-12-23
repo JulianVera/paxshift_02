@@ -4,6 +4,42 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
+test.describe("hero", () => {
+  test("states the offer in a single H1", async ({ page }) => {
+    const h1 = page.getByRole("heading", { level: 1 });
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toHaveText("Better digital channels for airlines.");
+  });
+
+  test("shows audience, offer and main action without scrolling", async ({ page }) => {
+    const main = page.getByRole("main");
+    for (const element of [
+      main.getByRole("heading", { level: 1 }),
+      main.getByText("Digital design & development for airlines"),
+      main.getByText(
+        "We design and build websites and web applications for online sales, passenger self-service and airline operations.",
+      ),
+      main.getByRole("link", { name: "Let's talk" }),
+    ]) {
+      await expect(element).toBeInViewport({ ratio: 1 });
+    }
+  });
+
+  test("links both actions to their sections", async ({ page }) => {
+    const main = page.getByRole("main");
+    await expect(main.getByRole("link", { name: "Let's talk" })).toHaveAttribute("href", "#contact");
+    await expect(main.getByRole("link", { name: "See our services" })).toHaveAttribute(
+      "href",
+      "#services",
+    );
+  });
+
+  test("reserves the visual on arrival without third-party imagery", async ({ page }) => {
+    await expect(page.locator("[data-hero-visual]")).toBeInViewport({ ratio: 0.2 });
+    await expect(page.getByRole("main").locator("img")).toHaveCount(0);
+  });
+});
+
 test.describe("page foundation", () => {
   test("declares English and the page title", async ({ page }) => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
