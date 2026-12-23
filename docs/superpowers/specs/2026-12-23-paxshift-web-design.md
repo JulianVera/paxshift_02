@@ -4,6 +4,7 @@
 **Fuente:** `PAXSHIFT_WEB_BRIEF.md` v0.3. Si hay contradicción, prevalece el brief.
 **Decisiones aprobadas por Julián:** dirección editorial suiza, stack y arquitectura, plan por fases, CTA secundario "See our services".
 **Aprobado después:** contenido de Business areas, Hero con recurso visual aéreo protagonista, composición abierta para Business areas e inicio de la fase 1.
+**Iteración visual del 23/12/2026, tarde:** Julián aprobó el concepto `docs/reference/paxshift-desktop-concept.png` y entregó un kit de cuatro fotografías ilustrativas. Reemplaza la dirección visual monocromática para el header, el Hero y Business areas. Detalle en la sección 4. Instrucciones originales: `docs/reference/CURSOR_PROMPT.md` y `docs/reference/README.md`.
 **Decisión descartada por Julián:** el concepto "One flight, seen from three sides" y el vuelo ficticio. Las tres áreas son ámbitos de intervención de Paxshift. Business areas sigue la dirección editorial "Where we help airlines".
 
 ## 1. Objetivo
@@ -68,7 +69,46 @@ Navegación: Services, Experience, How we work y el CTA "Let's talk", que lleva 
 
 ## 4. Dirección visual
 
-**Idea:** editorial suiza, con la tipografía como protagonista. La oferta se lee de forma directa, sin metáforas ni recursos narrativos que haya que interpretar.
+**Idea:** editorial suiza cálida. Fondo marfil, tipografía negra protagonista, coral como único acento y fotografía integrada con intención. La oferta se lee de forma directa, sin metáforas que haya que interpretar.
+
+### Concepto aprobado y kit de imágenes
+
+- **Referencia:** `docs/reference/paxshift-desktop-concept.png`. Orienta la composición; no se incrusta como imagen ni se copian sus textos donde difieran del copy aprobado.
+- **Imágenes:** `src/assets/images/paxshift/`, fuera de `public/` para que Astro genere variantes AVIF y WebP. Son fotografías generadas, ilustrativas: no representan clientes, casos, personal de Paxshift ni software entregado. Las interfaces que se ven son ficticias.
+
+| Archivo | Uso | Texto alternativo |
+|---|---|---|
+| `hero-airline-agent.png` | Hero | Airline staff member using a tablet in an airport terminal |
+| `online-sales-booking.png` | Online sales & booking | Traveller searching for flights on a laptop |
+| `passenger-self-service.png` | Passenger self-service | Passenger checking her phone in an airport terminal |
+| `airline-operations.png` | Airline operations | Customer service agent working on an operations dashboard |
+
+- **Logo:** el del mockup es una aproximación, no un activo de marca. Hasta recibir el original, el header usa el wordmark "Paxshift" en texto.
+
+### Header
+
+Wordmark a la izquierda; Services, Experience, How we work y "Let's talk" agrupados a la derecha en escritorio. En móvil: wordmark y "Let's talk" en la primera fila, los tres enlaces en la segunda. Sin menú desplegable.
+
+### Hero
+
+- **Escritorio:** composición asimétrica. Texto en las primeras cinco columnas; la fotografía ocupa el resto, sangra hasta el borde derecho y tiene recorte orgánico en su borde izquierdo.
+- **Móvil:** composición propia. Primero el texto y los CTA; después la fotografía a todo el ancho, con el recorte orgánico en su borde superior y el encuadre centrado en el rostro, las manos y la tablet.
+- **Recorte:** `clip-path` con una forma SVG en unidades relativas, para que escale con la imagen. `object-position` se ajusta por ancho.
+- **Línea coral:** recorrido curvo con un punto, decorativo. SVG con `aria-hidden`, sin eventos de puntero, por detrás del texto y sin cruzarlo.
+- **Tagline:** "Making travel feel effortless." aparece en el Hero, como en el mockup y el brief.
+- **Carga:** `<Picture>` en AVIF y WebP con `priority`.
+
+### Color
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-paper` | `#faf6f0` | Fondo marfil |
+| `--color-ink` | `#111111` | Texto y líneas principales |
+| `--color-muted` | `#5a5550` | Texto secundario (6,8:1 sobre marfil) |
+| `--color-line` | `#d9d2c8` | Líneas finas |
+| `--color-accent` | `#ee6b5b` | Coral: CTA principal, línea decorativa |
+
+El coral del mockup con texto blanco da 3,05:1 y no cumple AA. El CTA principal usa texto negro sobre coral (6,2:1). El coral nunca se usa para texto sobre marfil. Si llegan tokens oficiales de marca, reemplazan a estos.
 
 ### Business areas: "Where we help airlines"
 
@@ -81,7 +121,7 @@ Cada área tiene los mismos cuatro elementos, en este orden:
 3. **Propuesta:** el texto de apoyo del brief, sin cambios.
 4. **Trabajo:** tres ejemplos concretos de lo que Paxshift diseña y desarrolla en esa área.
 
-**Composición:** abierta. Se define al diseñar en pantalla y se valida en la pausa de revisión visual. Criterios, en orden:
+**Composición según el concepto aprobado:** en escritorio, cada área es una fila con la fotografía a la izquierda, el área, sus equipos y su propuesta en el centro, y los ejemplos a la derecha. En móvil, la fotografía encabeza cada área a todo el ancho. Las fotos se cargan de forma diferida. Criterios, en orden:
 
 1. **Jerarquía:** las tres áreas se distinguen al recorrer la página rápidamente.
 2. **Legibilidad:** el contenido se lee con comodidad en los cuatro anchos.
@@ -90,15 +130,13 @@ Cada área tiene los mismos cuatro elementos, en este orden:
 - Las áreas no son enlaces: no existen páginas de detalle.
 - Business areas responde dónde ayuda Paxshift. Capabilities, a continuación, responde qué servicios presta.
 
-### Imagen
+### Requisitos permanentes de las imágenes
 
-El Hero tiene un recurso visual protagonista relacionado con la industria aérea. Es un requisito, no una opción. No muestra marcas, libreas ni logos de aerolíneas sin autorización, porque sugerirían una relación comercial inexistente.
-
-Referencias entregadas por Julián el 23/12/2026: una fotografía de un avión sobre nubes, con librea de Lufthansa, y una composición tipográfica suiza. Orientan la atmósfera y la composición; no se publican.
+Toda imagen publicada se relaciona con la industria aérea, tiene derechos de uso y no muestra marcas, libreas ni logos de aerolíneas sin autorización, porque sugerirían una relación comercial inexistente. La fotografía de referencia con librea de Lufthansa entregada antes no se publica.
 
 ### Sistema visual
 
-- **Color:** fondo claro neutro, tinta casi negra, líneas finas grises y un acento tomado del logo. Hasta recibirlo, el acento es igual a la tinta: no se inventa un color de marca. Contact es el único bloque a color pleno.
+- **Color:** ver la tabla de color. Contact es el único bloque a color pleno.
 - **Tipografía:** Schibsted Grotesk variable, una sola familia, a confirmar junto al logo. H1 fluido de 40 a 88 px; texto base de 18 px, nunca menor de 16 px en párrafos.
 - **Grid:** 4 columnas hasta 767 px, 8 desde 768 px y 12 desde 1024 px. Ancho máximo de 1360 px. Todo alineado a la izquierda.
 - **Espacio:** escala de 4, 8, 16, 24, 40, 64, 104 y 168 px.

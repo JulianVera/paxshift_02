@@ -1,10 +1,12 @@
 ---
+import { Picture } from "astro:assets";
+import heroImage from "../assets/images/paxshift/hero-airline-agent.png";
 import ButtonLink from "../components/ButtonLink.astro";
 ---
 
 <section class="grid hero">
-  <h1>Better digital channels for airlines.</h1>
-  <div class="intro">
+  <div class="text">
+    <h1>Better digital channels for airlines.</h1>
     <p class="audience">Digital design & development for airlines</p>
     <p class="description">
       We design and build websites and web applications for online sales, passenger self-service and
@@ -14,29 +16,62 @@ import ButtonLink from "../components/ButtonLink.astro";
       <ButtonLink href="#contact" variant="primary">Let's talk</ButtonLink>
       <ButtonLink href="#services" variant="secondary">See our services</ButtonLink>
     </div>
+    <p class="tagline">Making travel feel effortless.</p>
   </div>
-  <!-- Provisional: replaced by a licensed aviation image without airline branding. -->
-  <div class="visual" data-hero-visual aria-hidden="true"></div>
+
+  <div class="visual">
+    <Picture
+      src={heroImage}
+      formats={["avif", "webp"]}
+      widths={[480, 800, 1122]}
+      sizes="(min-width: 64rem) 60vw, 100vw"
+      alt="Airline staff member using a tablet in an airport terminal"
+      priority
+    />
+  </div>
+
+  <div class="route" data-route-line aria-hidden="true">
+    <svg class="route-wide" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M0 100 C 30 100, 46 98, 52 88 C 58 76, 56 48, 64 32 C 72 18, 86 14, 100 10"></path>
+      <path class="dot" d="M52 88 h0"></path>
+    </svg>
+    <svg class="route-compact" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M0 4 C 30 -6, 62 5, 100 -7"></path>
+      <path class="dot" d="M57 -0.8 h0"></path>
+    </svg>
+  </div>
+
+  <svg class="clip-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <clipPath id="hero-crop-compact" clipPathUnits="objectBoundingBox">
+      <path d="M0 0.12 C0.3 0.01, 0.62 0.12, 1 0 L1 1 L0 1 Z"></path>
+    </clipPath>
+    <clipPath id="hero-crop-wide" clipPathUnits="objectBoundingBox">
+      <path d="M0.3 0 C0.12 0.28, 0.16 0.62, 0 1 L1 1 L1 0 Z"></path>
+    </clipPath>
+  </svg>
 </section>
 
 <style>
   .hero {
-    row-gap: var(--space-4);
+    --visual-ratio: 1;
+    position: relative;
     padding-top: var(--space-4);
   }
 
-  h1 {
+  .text {
+    position: relative;
+    z-index: 1;
     grid-column: 1 / -1;
+  }
+
+  h1 {
     font-size: var(--text-h1);
     line-height: 0.94;
     letter-spacing: -0.05em;
   }
 
-  .intro {
-    grid-column: 1 / -1;
-  }
-
   .audience {
+    margin-top: var(--space-4);
     font-weight: 700;
   }
 
@@ -48,61 +83,138 @@ import ButtonLink from "../components/ButtonLink.astro";
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-4);
+    gap: var(--space-3) var(--space-4);
     margin-top: var(--space-4);
+  }
+
+  .tagline {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    line-height: 1.5;
   }
 
   .visual {
     grid-column: 1 / -1;
-    justify-self: stretch;
-    width: calc(100% + 2 * var(--page-margin));
-    max-width: none;
-    height: auto;
-    aspect-ratio: 1;
+    margin-top: var(--space-4);
     margin-inline: calc(-1 * var(--page-margin));
-    background: #e9edf0;
+    clip-path: url(#hero-crop-compact);
+  }
+
+  .visual :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--visual-ratio);
+    object-fit: cover;
+    object-position: 60% 55%;
+  }
+
+  .route {
+    position: absolute;
+    inset: auto 0 0 0;
+    aspect-ratio: var(--visual-ratio);
+    pointer-events: none;
+  }
+
+  .route svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+  }
+
+  .route path {
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .route .dot {
+    stroke-width: 12;
+    stroke-linecap: round;
+  }
+
+  .route-wide {
+    display: none;
+  }
+
+  .clip-defs {
+    position: absolute;
   }
 
   @media (min-width: 48rem) {
     .hero {
-      row-gap: var(--space-5);
+      --visual-ratio: 3 / 2;
+    }
+
+    .description {
+      max-width: 34rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
       padding-top: var(--space-5);
     }
 
-    .intro {
+    .text {
       display: flex;
       flex-direction: column;
-      grid-column: 1 / span 3;
+      grid-column: 1 / span 5;
+      grid-row: 1;
+      padding-bottom: var(--space-4);
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 0.8rem + 4.6vw, 5.5rem);
+    }
+
+    .description {
+      max-width: 26rem;
+      font-size: var(--text-lead);
+      line-height: 1.35;
     }
 
     .actions {
       margin-top: var(--space-5);
     }
 
-    .visual {
-      grid-column: 4 / -1;
-      width: calc(100% + var(--page-margin));
-      aspect-ratio: 1;
-      margin-inline: 0 calc(-1 * var(--page-margin));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .intro {
-      grid-column: 1 / span 4;
-    }
-
-    .description {
-      max-width: 24rem;
-      font-size: var(--text-lead);
-      line-height: 1.35;
+    .tagline {
+      margin-top: auto;
+      padding-top: var(--space-7);
     }
 
     .visual {
-      grid-column: 5 / -1;
-      width: 100%;
-      aspect-ratio: 8 / 5;
-      margin-inline: 0;
+      grid-column: 6 / -1;
+      grid-row: 1;
+      margin: 0 calc(-1 * var(--page-margin)) 0 0;
+      clip-path: url(#hero-crop-wide);
+    }
+
+    .visual :global(picture),
+    .visual :global(img) {
+      height: 100%;
+    }
+
+    .visual :global(img) {
+      min-height: 36rem;
+      aspect-ratio: auto;
+      object-position: 50% 45%;
+    }
+
+    .route {
+      inset: 0 0 calc(var(--space-4) + 1.5rem + var(--space-3)) 0;
+      aspect-ratio: auto;
+    }
+
+    .route-wide {
+      display: block;
+    }
+
+    .route-compact {
+      display: none;
     }
   }
 </style>

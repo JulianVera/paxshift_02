@@ -78,6 +78,21 @@
 - [ ] Capturar pantallas en los cuatro anchos y corregir lo que se vea mal
 - [ ] Commit: `feat: add business areas section`
 
+## Tarea 3b: Iteración visual de header, Hero y Business areas (fase 2)
+
+Aplica el concepto aprobado y el kit de imágenes (spec, sección 4). No cambia el copy aprobado ni otras secciones.
+
+**Archivos**
+- Crear: `src/assets/images/paxshift/*.png` (kit entregado), `docs/reference/` (mockup e instrucciones)
+- Modificar: `src/styles/tokens.css`, `src/components/SiteHeader.astro`, `src/components/ButtonLink.astro`, `src/sections/Hero.astro`, `src/sections/BusinessAreas.astro`, `tests/home.spec.ts`
+
+- [ ] Escribir pruebas: el Hero muestra la fotografía con su texto alternativo, cargada con prioridad; muestra el tagline; la línea coral está oculta para tecnologías de asistencia y no recibe clics; cada área de Business areas tiene su fotografía con texto alternativo
+- [ ] Confirmar que fallan
+- [ ] Aplicar tokens de color, header, Hero con recorte orgánico y línea coral, y Business areas con fotografías
+- [ ] Ejecutar `npm run check` y `npm test`; todo debe pasar
+- [ ] Capturar pantallas a 360, 390, 768 y 1440 px; comprobar que la línea no cruza texto y que el recorte preserva rostro, manos y tablet
+- [ ] Commit: `feat: apply approved visual direction to header, hero and business areas`
+
 **PAUSA: Julián revisa la dirección visual. No se avanza a la tarea 4 sin su aprobación.** La fase 2 se cierra con el logo incorporado.
 
 ## Tarea 4: Capabilities y How we work (fase 3)
@@ -132,7 +147,7 @@
 
 | Dato | Tarea |
 |---|---|
-| Logo en SVG y colores de marca | 3 |
+| Logo en SVG y, si existen, tokens oficiales de color | 3b |
 | Imagen definitiva del Hero, con derechos y sin marcas de terceros, si reemplaza a la propuesta | 3 |
 | Autorización para nombrar a KIU Systems y ejemplos publicables | 5 |
 | Email y/o URL de LinkedIn | 5 |

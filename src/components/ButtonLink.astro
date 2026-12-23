@@ -22,13 +22,14 @@ const { href, variant } = Astro.props;
     padding-inline: 1.75rem;
     border: 2px solid var(--color-accent);
     background: var(--color-accent);
-    color: var(--color-paper);
+    color: var(--color-ink);
     text-decoration: none;
   }
 
   .primary:hover {
-    background: var(--color-paper);
-    color: var(--color-accent);
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
   .secondary {

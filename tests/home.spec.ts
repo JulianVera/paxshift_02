@@ -34,9 +34,24 @@ test.describe("hero", () => {
     );
   });
 
-  test("reserves the visual on arrival without third-party imagery", async ({ page }) => {
-    await expect(page.locator("[data-hero-visual]")).toBeInViewport({ ratio: 0.2 });
-    await expect(page.getByRole("main").locator("img")).toHaveCount(0);
+  test("loads the hero photograph with priority", async ({ page }) => {
+    const image = page
+      .getByRole("main")
+      .getByRole("img", { name: "Airline staff member using a tablet in an airport terminal" });
+    await expect(image).toHaveAttribute("fetchpriority", "high");
+    await expect
+      .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+      .toBeGreaterThan(0);
+  });
+
+  test("shows the brand tagline", async ({ page }) => {
+    await expect(page.getByRole("main").getByText("Making travel feel effortless.")).toBeVisible();
+  });
+
+  test("keeps the coral route decorative", async ({ page }) => {
+    const route = page.locator("[data-route-line]");
+    await expect(route).toHaveAttribute("aria-hidden", "true");
+    await expect(route).toHaveCSS("pointer-events", "none");
   });
 });
 
@@ -44,6 +59,7 @@ test.describe("business areas", () => {
   const areas = [
     {
       name: "Online sales & booking",
+      image: "Traveller searching for flights on a laptop",
       teams: "For commercial and e-commerce teams",
       copy: "Design clearer search, booking and purchase experiences aligned with your airline's commercial needs.",
       work: [
@@ -54,6 +70,7 @@ test.describe("business areas", () => {
     },
     {
       name: "Passenger self-service",
+      image: "Passenger checking her phone in an airport terminal",
       teams: "For digital channel and customer experience teams",
       copy: "Make it easier for passengers to manage their journeys, access information and complete common tasks.",
       work: [
@@ -64,6 +81,7 @@ test.describe("business areas", () => {
     },
     {
       name: "Airline operations",
+      image: "Customer service agent working on an operations dashboard",
       teams: "For operations and customer service teams",
       copy: "Build web applications that help airline teams work with the right information and simpler workflows.",
       work: [
@@ -98,6 +116,10 @@ test.describe("business areas", () => {
       await expect(article.getByText(area.teams)).toBeVisible();
       await expect(article.getByText(area.copy)).toBeVisible();
       await expect(article.getByRole("listitem")).toHaveText(area.work);
+      await expect(article.getByRole("img", { name: area.image })).toHaveAttribute(
+        "loading",
+        "lazy",
+      );
     });
   }
 

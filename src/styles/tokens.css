@@ -1,10 +1,11 @@
 :root {
-  --color-paper: #ffffff;
-  --color-ink: #0c1116;
-  --color-muted: #56616b;
-  --color-line: #cfd6dc;
-  /* Provisional: equals ink until the brand colour is supplied. */
-  --color-accent: var(--color-ink);
+  --color-paper: #faf6f0;
+  --color-ink: #111111;
+  --color-muted: #5a5550;
+  --color-line: #d9d2c8;
+  /* Taken from the approved concept until official brand tokens exist.
+     Below 3:1 on paper: never use it for text or focus indicators. */
+  --color-accent: #ee6b5b;
 
   --font-sans: var(--font-schibsted);
   --text-small: 1rem;
