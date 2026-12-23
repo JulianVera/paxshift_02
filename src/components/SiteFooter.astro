@@ -1,0 +1,51 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="grid site-footer">
+  <p class="brand">Paxshift</p>
+  <p class="tagline">Making travel feel effortless.</p>
+  <p class="year">© {year} Paxshift</p>
+</footer>
+
+<style>
+  .site-footer {
+    row-gap: var(--space-2);
+    padding-block: var(--space-5);
+    font-size: var(--text-small);
+  }
+
+  .site-footer > * {
+    grid-column: 1 / -1;
+  }
+
+  .brand {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .year {
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .brand {
+      grid-column: 1 / span 2;
+    }
+
+    .tagline {
+      grid-column: 3 / -3;
+    }
+
+    .year {
+      grid-column: -3 / -1;
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .tagline {
+      grid-column: 5 / -3;
+    }
+  }
+</style>
