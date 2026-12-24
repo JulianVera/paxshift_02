@@ -1,10 +1,10 @@
 # Paxshift — Website Build Brief
-**Versión:** 0.3 · 23/12/2026  
-**Estado:** definiciones comerciales y alcance confirmados. Proyecto nuevo (greenfield), con el prototipo anterior conservado como referencia.
+**Versión:** 0.4 · 23/12/2026  
+**Estado:** V1 editorial. Dirección visual aprobada. Audiencia ampliada a aerolíneas y agencias de viajes. Proyecto nuevo (greenfield), con el prototipo anterior conservado como referencia.
 
 ## 1. Objetivo y alcance de la nueva web
 
-Construir desde cero el nuevo sitio comercial de Paxshift en inglés para presentar una oferta clara, diferenciada y creíble ante **decisores de aerolíneas**. La web debe funcionar como una primera cara comercial que facilite conversaciones con potenciales clientes y permita contrastar nuestra propuesta con feedback real.
+Construir desde cero el nuevo sitio comercial de Paxshift en inglés para presentar una oferta clara, diferenciada y creíble ante **decisores de aerolíneas y agencias de viajes**. La web debe funcionar como una primera cara comercial que facilite conversaciones con potenciales clientes y permita contrastar nuestra propuesta con feedback real.
 
 **Resultado esperado:** un sitio B2B de travel tech, responsive, visualmente cuidado, con una propuesta de valor comprensible y vías directas de contacto.
 
@@ -14,21 +14,21 @@ Construir desde cero el nuevo sitio comercial de Paxshift en inglés para presen
 |---|---|
 | Oferta | Diseño y desarrollo de websites y web applications. |
 | Capacidad de entrega | Paxshift cuenta con profesionales disponibles para establecer partnerships de desarrollo de forma inmediata, según el alcance del proyecto. |
-| Segmento de entrada | Decisores de aerolíneas. No incluir agencias de viajes como segmento prioritario en esta versión. |
+| Segmento de entrada | Decisores de aerolíneas y de agencias de viajes. La V1 editorial habla a ambos. |
 | Idioma | Inglés en toda la experiencia pública. |
 | Contacto | Email y/o LinkedIn mediante enlaces reales y verificados. No se necesita formulario ni backend de contacto. |
 
 **En alcance:** diseñar e implementar una home comercial con las secciones de servicios, experiencia y contacto; definir navegación y composición, responsive, accesibilidad, vías de contacto funcionales y consistencia de marca. Crear páginas adicionales solo si tienen un propósito claro y se aprueban en el plan.
 
-**Fuera de alcance:** modificar o migrar el código del prototipo anterior, productos propios, agencias como segmento comercial adicional, un CMS, motores de reserva funcionales, cambios a sistemas core de aerolíneas, integraciones complejas no acordadas, automatizaciones comerciales, formularios con backend y expansión multilingüe.
+**Fuera de alcance:** modificar o migrar el código del prototipo anterior, productos propios, un CMS, motores de reserva funcionales, cambios a sistemas core de aerolíneas, integraciones complejas no acordadas, automatizaciones comerciales, formularios con backend, expansión multilingüe y la exploración cinematográfica.
 
 ## 2. Contexto de producto y cliente
 
-Paxshift es un socio especializado en diseño y desarrollo de websites y web applications para la industria aérea. Combina conocimiento del negocio, diseño de experiencia y capacidad técnica de entrega, directamente o mediante colaboraciones especializadas.
+Paxshift es un socio especializado en diseño y desarrollo de websites y web applications para aerolíneas y agencias de viajes. Combina conocimiento del negocio aéreo, diseño de experiencia y capacidad técnica de entrega, directamente o mediante colaboraciones especializadas.
 
 ### Audiencia prioritaria
 
-Personas con capacidad de decisión o influencia en iniciativas digitales de una aerolínea, especialmente responsables de áreas comerciales, e-commerce, canales digitales o transformación digital.
+Personas con capacidad de decisión o influencia en iniciativas digitales de una aerolínea o de una agencia de viajes, especialmente responsables de áreas comerciales, e-commerce, canales digitales o transformación digital.
 
 - Necesitan comprender rápidamente qué hacemos, qué problemas abordamos y por qué conocemos su industria.
 - Pueden contar con equipos internos de tecnología y operaciones, proveedores de plataformas o restricciones propias de sus sistemas.
@@ -42,21 +42,21 @@ Personas con capacidad de decisión o influencia en iniciativas digitales de una
 4. Mejorar herramientas y flujos de trabajo para equipos de operación y atención.
 5. Encontrar un socio que pueda diseñar y desarrollar soluciones colaborando con los equipos existentes.
 
-Estas necesidades derivan de la protopersona de trabajo y del análisis estratégico. No son hallazgos validados mediante entrevistas ni resultados comerciales comprobados. No asumir tamaño, región, presupuesto o madurez digital de las aerolíneas objetivo sin nueva evidencia.
+Estas necesidades derivan de la protopersona de trabajo y del análisis estratégico. No son hallazgos validados mediante entrevistas ni resultados comerciales comprobados. No asumir tamaño, región, presupuesto o madurez digital de las aerolíneas o agencias objetivo sin nueva evidencia.
 
 ## 3. Posicionamiento
 
-**Propuesta de valor interna:** ayudamos a las aerolíneas a mejorar sus canales digitales y herramientas operativas mediante el diseño y desarrollo de websites y web applications, combinando experiencia en la industria aérea con las necesidades y restricciones reales de su negocio.
+**Propuesta de valor interna:** ayudamos a aerolíneas y agencias de viajes a mejorar sus canales digitales y herramientas operativas mediante el diseño y desarrollo de websites y web applications, combinando experiencia en la industria aérea con las necesidades y restricciones reales de su negocio.
 
 **Statement de trabajo en inglés:**
-> Paxshift is a digital design and development partner for airlines. We help airline teams shape and build websites and web applications that support booking, passenger self-service and everyday operations.
+> Paxshift is a digital design and development partner for air travel. We help airline and travel agency teams shape and build websites and web applications that support booking, customer self-service and everyday operations.
 
 ### Diferenciación
 
 - **Airline industry knowledge:** trayectoria profesional en productos y sistemas complejos de la industria aérea.
 - **Design and development:** capacidad de definir, diseñar y desarrollar websites y web apps, incluyendo colaboración con partners especializados según el alcance.
 - **A connected view of travel:** comprender cómo se relacionan la venta, la gestión del viaje y la operación.
-- **Collaborative delivery:** construir con los equipos comerciales, digitales, tecnológicos y operativos de la aerolínea.
+- **Collaborative delivery:** construir con los equipos comerciales, digitales, tecnológicos y operativos de la aerolínea o de la agencia.
 
 **Guardrail comercial:** la capacidad de diseño y desarrollo está confirmada. No implica garantizar integración con cualquier sistema core, desarrollar un PSS, procesar pagos, asumir proyectos de infraestructura o comprometer entregas, plazos, disponibilidad de personas o resultados que no se hayan acordado por proyecto. No describir como empleados de Paxshift a profesionales que participan como partners.
 
@@ -66,14 +66,14 @@ Estas necesidades derivan de la protopersona de trabajo y del análisis estraté
 
 ## 4. Arquitectura narrativa y copy de partida (EN)
 
-La home debe responder: what does Paxshift do, who is it for, which airline challenges does it address, why should I trust it, and how can I get in touch?
+La home debe responder: what does Paxshift do, who is it for, which travel-business challenges does it address, why should I trust it, and how can I get in touch?
 
 ### 4.1 Home
 
 | Sección | Objetivo |
 |---|---|
 | Hero | Comunicar audiencia y oferta de diseño y desarrollo inmediatamente. |
-| Business areas | Mostrar tres escenarios de intervención: online sales, passenger self-service, airline operations. |
+| Business areas | Mostrar tres escenarios de intervención: online sales, customer self-service, travel operations. |
 | Our capabilities | Explicar diseño y desarrollo de websites y web applications como una oferta coherente. |
 | Industry experience | Presentar experiencia previa relevante y ejemplos claramente atribuidos. |
 | How we work | Colaboración, conocimiento del negocio y entrega acorde al alcance. |
@@ -85,9 +85,9 @@ El siguiente copy es una base para diseñar y revisar la nueva web, no una oblig
 
 **Hero**
 
-- Eyebrow: Digital design & development for airlines
-- H1: Better digital channels for airlines.
-- Description: We design and build websites and web applications for online sales, passenger self-service and airline operations.
+- Eyebrow: Digital design & development for air travel
+- H1: Better digital channels for air travel.
+- Description: We design and build websites and web applications for airlines and travel agencies, supporting online sales, customer self-service and everyday operations.
 - Primary CTA: Let's talk
 - Secondary CTA (si aporta y la ruta existe): Explore our work
 - Brand tagline: Making travel feel effortless.
@@ -96,21 +96,22 @@ El siguiente copy es una base para diseñar y revisar la nueva web, no una oblig
 
 | Heading | Supporting copy |
 |---|---|
-| Online sales & booking | Design clearer search, booking and purchase experiences aligned with your airline's commercial needs. |
-| Passenger self-service | Make it easier for passengers to manage their journeys, access information and complete common tasks. |
-| Airline operations | Build web applications that help airline teams work with the right information and simpler workflows. |
+| Online sales & booking | Design clearer search, booking and purchase experiences aligned with how your airline or travel agency sells. |
+| Customer self-service | Make it easier for customers to manage their journeys, access information and complete common tasks. |
+| Travel operations | Build web applications that help airline and agency teams work with the right information and simpler workflows. |
 
 **Our capabilities**
 
-- Heading: Designed for your airline. Built for your business.
+- Heading: Designed for travel. Built for your business.
 - Website design & development — Digital experiences that communicate your offer and support your online channels.
-- Web application design & development — Tools and interfaces shaped around passenger journeys, business rules and airline workflows.
+- Web application design & development — Tools and interfaces shaped around customer journeys, business rules and travel workflows.
 - Digital experience improvement — Identify friction, prioritise opportunities and improve existing digital experiences.
 
 **Industry experience**
 
-- Heading: We understand airlines from the inside.
+- Heading: We understand air travel from the inside.
 - Supporting copy: Our team's background in airline software and complex digital products helps us approach each project with an understanding of the industry's workflows and constraints.
+- Conservar la atribución: This experience comes from our team members' previous roles. It does not represent Paxshift client work.
 - Show authorised examples of relevant prior work or illustrative concepts; specify which is which.
 
 **How we work**
@@ -121,21 +122,21 @@ El siguiente copy es una base para diseñar y revisar la nueva web, no una oblig
 
 **Contact**
 
-- Heading: Let's talk about your airline's next digital project.
+- Heading: Let's talk about your next digital project.
 - Supporting copy: Tell us what you're working on. Let's explore how Paxshift can help.
 - Actions: Email us / Connect on LinkedIn.
 - Use a verified Paxshift email and verified LinkedIn URL from the repository or supplied by Julián. Never invent destinations. No form, no submission simulation.
 
 ### 4.3 Page structure
 
-- **Services:** organise the offer by airline business areas and explain the confirmed capabilities of website and web-app design and development. Do not introduce “Own solutions / In exploration” into the primary commercial offer.
+- **Services:** organise the offer by travel business areas relevant to airlines and agencies, and explain the confirmed capabilities of website and web-app design and development. Do not introduce “Own solutions / In exploration” into the primary commercial offer.
 - **Experience:** separate the team's professional background from Paxshift's own client work and label illustrative concepts accurately. Describe the business problem, approach and demonstrable capabilities.
 - **Contact:** direct email and LinkedIn; no backend or form required.
 - Start with a single commercial page and clear section navigation unless separate routes are justified and approved. Avoid pages that repeat home content. All public headings, labels, buttons, metadata and navigation must be in English.
 
 ### 4.4 Editorial principles
 
-Prefer language an airline commercial or digital leader understands: online sales, booking, passenger self-service, airline operations, commercial requirements, digital channels, websites, web applications. Explain research, UX, information architecture, design systems and prototyping when they clarify capabilities, not as the main headline.
+Prefer language a commercial or digital leader at an airline or travel agency understands: online sales, booking, customer self-service, travel operations, commercial requirements, digital channels, websites, web applications. Conservar ejemplos específicos de la industria aérea cuando correspondan. Explain research, UX, information architecture, design systems and prototyping when they clarify capabilities, not as the main headline.
 
 Use clear international English and a consistent editorial style. Avoid jargon-heavy agency language, unsupported guarantees, excessive copy, and generic promotional claims. Treat anticipated outcomes as objectives rather than already demonstrated results.
 
@@ -170,10 +171,10 @@ Mantener los documentos fuente intactos. No acceder a otros proyectos, instalar 
 
 ## 7. Criterios de aceptación
 
-- Se identifica a Paxshift como socio de diseño y desarrollo de soluciones digitales para aerolíneas desde la primera pantalla.
+- Se identifica a Paxshift como socio de diseño y desarrollo de soluciones digitales para aerolíneas y agencias de viajes desde la primera pantalla.
 - La oferta de websites y web applications es explícita, sin confundirla con un producto SaaS ni un sistema core de aerolínea.
 - Los ámbitos de venta online, autoservicio y operación están diferenciados.
-- Todo el contenido público y la navegación están en inglés. No se incorpora una oferta comercial específica para agencias de viajes.
+- Todo el contenido público y la navegación están en inglés. La V1 editorial se dirige a aerolíneas y agencias, sin convertir el sitio en una OTA.
 - La trayectoria profesional está bien atribuida y no hay credenciales ni promesas infundadas.
 - El diseño conserva la identidad de Paxshift y establece una jerarquía visual clara.
 - Email y/o LinkedIn llevan a destinos reales; si faltan, reportar bloqueo de publicación. No agregar formulario ni simular envíos de mensajes.
@@ -194,7 +195,7 @@ Solicitar a Julián únicamente los datos que no estén disponibles en el worksp
 
 ## 9. Fuentes y nivel de evidencia
 
-- Definiciones del 23/12/2026 confirmadas por Julián: diseño y desarrollo de websites y web apps, partners disponibles, decisores de aerolíneas, inglés, email o LinkedIn. Prevalecen sobre las hipótesis anteriores.
+- Definiciones del 23/12/2026 confirmadas por Julián: diseño y desarrollo de websites y web apps, partners disponibles, inglés, email o LinkedIn. La V1 editorial, también del 23/12/2026, amplía la audiencia a aerolíneas y agencias de viajes. Prevalecen sobre las hipótesis anteriores.
 - `Paxshift_Protopersona_Canales_Digitales_v0.1.pdf`: hipótesis internas, no investigación de campo validada.
 - `strategic-review.md` (23/12/2026): diagnóstico provisional de posicionamiento y comunicación realizado con Product Manager Skills y Marketing Skills. Conservar su análisis, no la recomendación de demorar la publicación hasta completar entrevistas.
 - Capturas web ES/EN y mockups `home.png`, `image 707.png`, `image 708.png`: material de referencia analizado en el workspace estratégico; incorporar solo los assets autorizados cuando Julián los suministre. No es un requisito copiar el repositorio anterior.

@@ -1,0 +1,108 @@
+---
+const steps = [
+  {
+    name: "Understand the challenge",
+    copy: "We start with your commercial goals, the people involved and the systems already in place.",
+  },
+  {
+    name: "Design the solution",
+    copy: "We agree on priorities and shape the experience with your team.",
+  },
+  {
+    name: "Build and refine",
+    copy: "We develop within the agreed scope and refine with your team's feedback.",
+  },
+];
+---
+
+<section id="how-we-work" class="grid how-we-work" aria-labelledby="how-we-work-title">
+  <h2 id="how-we-work-title">Built together.</h2>
+  <p class="intro">
+    We work alongside your commercial, digital and technology teams to understand the challenge,
+    agree on priorities and design and develop the right solution for your project.
+  </p>
+  <ol>
+    {
+      steps.map(({ name, copy }, index) => (
+        <li>
+          <p class="index" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </p>
+          <h3>{name}</h3>
+          <p>{copy}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .how-we-work {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--text-h2);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+    max-width: 38rem;
+    margin-top: var(--space-4);
+    font-size: var(--text-lead);
+    line-height: 1.35;
+  }
+
+  ol {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    counter-reset: step;
+  }
+
+  li {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .index {
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  h3 {
+    margin-top: var(--space-3);
+    font-size: var(--text-h3);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  li > p:last-child {
+    max-width: 28rem;
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 64rem) {
+    h2 {
+      grid-column: 1 / span 6;
+    }
+
+    .intro {
+      grid-column: 8 / -1;
+      grid-row: 1;
+      align-self: end;
+      margin-top: 0;
+    }
+
+    ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+    }
+  }
+</style>

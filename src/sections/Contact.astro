@@ -1,0 +1,100 @@
+---
+import ButtonLink from "../components/ButtonLink.astro";
+import { site } from "../data/site";
+
+const { email, linkedin } = site.contact;
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="grid">
+    <h2 id="contact-title">Let's talk about your next digital project.</h2>
+    <div class="body">
+      <p class="intro">Tell us what you're working on. Let's explore how Paxshift can help.</p>
+      {
+        (email || linkedin) && (
+          <div class="actions">
+            {email && (
+              <ButtonLink href={`mailto:${email}`} variant="primary">
+                Email us
+              </ButtonLink>
+            )}
+            {linkedin && (
+              <a class="linkedin" href={linkedin}>
+                Connect on LinkedIn
+              </a>
+            )}
+            {email && <p class="email">{email}</p>}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .contact :global(.grid) {
+    padding-block: var(--space-7);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    max-width: 16ch;
+    font-size: var(--text-h2);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .body {
+    grid-column: 1 / -1;
+    margin-top: var(--space-4);
+  }
+
+  .intro {
+    max-width: 32rem;
+    font-size: var(--text-lead);
+    line-height: 1.35;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  .linkedin {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-underline-offset: 0.3em;
+  }
+
+  .email {
+    flex-basis: 100%;
+    font-weight: 600;
+  }
+
+  .contact :global(a:focus-visible) {
+    outline-color: var(--color-paper);
+  }
+
+  @media (min-width: 64rem) {
+    h2 {
+      grid-column: 1 / span 7;
+    }
+
+    .body {
+      grid-column: 8 / -1;
+      grid-row: 1;
+      align-self: end;
+      margin-top: 0;
+    }
+  }
+</style>

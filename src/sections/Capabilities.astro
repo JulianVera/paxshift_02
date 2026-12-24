@@ -1,0 +1,187 @@
+---
+import { Picture } from "astro:assets";
+import teamImage from "../assets/images/paxshift/capabilities-team.png";
+
+const capabilities = [
+  {
+    name: "Website design & development",
+    copy: "Digital experiences that communicate your offer and support your online channels.",
+  },
+  {
+    name: "Web application design & development",
+    copy: "Tools and interfaces shaped around customer journeys, business rules and travel workflows.",
+  },
+  {
+    name: "Digital experience improvement",
+    copy: "Identify friction, prioritise opportunities and improve existing digital experiences.",
+  },
+];
+---
+
+<section class="grid capabilities" aria-labelledby="capabilities-title">
+  <div class="lead">
+    <h2 id="capabilities-title">Designed for travel. Built for your business.</h2>
+    <figure class="photo">
+      <Picture
+        src={teamImage}
+        formats={["avif", "webp"]}
+        widths={[480, 800, 1200, 1672]}
+        sizes="(min-width: 64rem) 52vw, 100vw"
+        alt="Two colleagues reviewing a website on a laptop in an airport terminal"
+        loading="lazy"
+      />
+      <svg class="route route-wide" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
+        <path d="M8 18 C 42 18, 58 78, 102 86 C 150 94, 176 42, 226 28 C 248 22, 262 26, 272 32"
+        ></path>
+        <circle cx="274" cy="33" r="5"></circle>
+      </svg>
+    </figure>
+  </div>
+  <div class="routes" data-capabilities-route aria-hidden="true">
+    <svg class="route route-compact" viewBox="0 0 320 72" aria-hidden="true" focusable="false">
+      <path d="M18 8 C 70 8, 86 46, 140 50 C 198 54, 214 22, 268 18"></path>
+      <circle cx="276" cy="18" r="5"></circle>
+    </svg>
+  </div>
+  <ul>
+    {
+      capabilities.map(({ name, copy }) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{copy}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .capabilities {
+    position: relative;
+    padding-block: var(--space-7);
+  }
+
+  .lead,
+  ul,
+  .routes {
+    grid-column: 1 / -1;
+  }
+
+  h2 {
+    max-width: 12ch;
+    font-size: var(--text-h2);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .photo {
+    position: relative;
+    margin-top: var(--space-5);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    object-fit: cover;
+    object-position: 42% 48%;
+  }
+
+  .routes {
+    pointer-events: none;
+  }
+
+  .route {
+    display: block;
+    width: 100%;
+    height: 4.5rem;
+    margin-top: -0.35rem;
+    pointer-events: none;
+    fill: var(--color-accent);
+  }
+
+  .route path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .route-wide {
+    display: none;
+  }
+
+  ul {
+    margin-top: var(--space-4);
+  }
+
+  li {
+    padding-block: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-ink);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  li p {
+    max-width: 28rem;
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 64rem) {
+    .capabilities {
+      padding-bottom: var(--space-8);
+    }
+
+    .lead {
+      grid-column: 1 / span 7;
+    }
+
+    .photo {
+      margin-top: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+
+    .route-compact,
+    .routes {
+      display: none;
+    }
+
+    .route-wide {
+      display: block;
+      position: absolute;
+      right: -28%;
+      bottom: -3.6rem;
+      width: 52%;
+      height: 7.5rem;
+      margin: 0;
+    }
+
+    ul {
+      grid-column: 8 / -1;
+      grid-row: 1;
+      align-self: start;
+      margin-top: 0;
+    }
+
+    li {
+      padding-block: var(--space-4) var(--space-5);
+    }
+
+    li:first-child {
+      padding-top: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .route-wide {
+      right: 6%;
+      bottom: -4.2rem;
+      width: 30%;
+      height: 4.75rem;
+    }
+  }
+</style>

@@ -13,8 +13,8 @@ export const site: Site = {
     { label: "How we work", href: "#how-we-work" },
   ],
   seo: {
-    title: "Paxshift | Digital design & development for airlines",
+    title: "Paxshift | Digital design & development for air travel",
     description:
-      "Paxshift designs and builds websites and web applications for airlines, supporting online sales, passenger self-service and everyday operations.",
+      "Paxshift designs and builds websites and web applications for airlines and travel agencies, supporting online sales, customer self-service and everyday operations.",
   },
 };

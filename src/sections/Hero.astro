@@ -1,85 +1,133 @@
 ---
 import { Picture } from "astro:assets";
-import interfaceImage from "../assets/images/paxshift/online-sales-booking.png";
-import heroImage from "../assets/images/paxshift/hero-airline-agent.png";
+import aircraftImage from "../assets/images/paxshift/hero-aircraft.png";
+import passengerImage from "../assets/images/paxshift/hero-passenger.png";
 import ButtonLink from "../components/ButtonLink.astro";
 ---
 
 <section class="hero">
-  <div class="grid copy">
-    <h1>Better digital channels for airlines.</h1>
-    <div class="meta">
-      <p class="audience">Digital design & development for airlines</p>
-      <p class="description">
-        We design and build websites and web applications for online sales, passenger self-service
-        and airline operations.
-      </p>
-      <div class="actions">
-        <ButtonLink href="#contact" variant="primary">Let's talk</ButtonLink>
-        <ButtonLink href="#services" variant="secondary">See our services</ButtonLink>
-      </div>
-      <p class="tagline">Making travel feel effortless.</p>
+  <div class="copy">
+    <p class="eyebrow" data-hero-eyebrow>Digital design & development for air travel</p>
+    <h1><span>Better digital</span> <span>channels for air travel.</span></h1>
+    <p class="description">
+      We design and build websites and web applications for airlines and travel agencies, supporting
+      online sales, customer self-service and everyday operations.
+    </p>
+    <div class="actions">
+      <ButtonLink href="#contact" variant="primary">Let's talk</ButtonLink>
+      <ButtonLink href="#services" variant="secondary">See our services</ButtonLink>
     </div>
+    <p class="tagline">Making travel feel effortless.</p>
   </div>
 
-  <div class="stage">
-    <div class="interface">
+  <div class="collage">
+    <div class="passenger">
       <Picture
-        src={interfaceImage}
-        formats={["avif", "webp"]}
-        widths={[480, 800, 1200, 1672]}
-        sizes="(min-width: 64rem) 62vw, (min-width: 48rem) 78vw, 100vw"
-        alt="Laptop showing an illustrative flight search interface"
-        loading="eager"
-      />
-    </div>
-    <div class="portrait">
-      <Picture
-        src={heroImage}
+        src={passengerImage}
         formats={["avif", "webp"]}
         widths={[360, 560, 800, 1122]}
-        sizes="(min-width: 64rem) 34vw, (min-width: 48rem) 42vw, 72vw"
-        alt="Airline staff member using a tablet in an airport terminal"
+        sizes="(min-width: 73.75rem) 28vw, 52vw"
+        alt="A traveler looking toward the departure area in an airport terminal"
         priority
       />
     </div>
+    <div class="aircraft">
+      <Picture
+        src={aircraftImage}
+        formats={["avif", "webp"]}
+        widths={[480, 800, 1200, 1672]}
+        sizes="(min-width: 73.75rem) 48vw, 68vw"
+        alt="An aircraft at an airport gate with ground service equipment"
+        loading="eager"
+      />
+    </div>
+
     <div class="route" data-route-line aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-        <path class="route-compact" d="M0 52 C 28 46, 48 58, 72 50 C 84 46, 92 42, 100 38"></path>
-        <path class="route-wide" d="M0 84 C 28 82, 46 74, 64 70 C 76 67, 84 62, 100 58"></path>
-        <path class="dot dot-compact" d="M48 54 h0"></path>
-        <path class="dot dot-wide" d="M64 70 h0"></path>
+      <svg class="route-wide" viewBox="0 0 1320 756" preserveAspectRatio="none">
+        <path
+          d="M878 122 C826 143 811 206 801 266 C787 346 742 360 657 364 C490 374 300 430 196 528 M208 540 C148 575 156 611 212 631 S323 663 385 666 M1063 645 C1117 656 1159 669 1154 691 C1148 720 1119 739 1063 743"
+        ></path>
       </svg>
+      <svg class="route-compact" viewBox="0 0 350 340" preserveAspectRatio="none">
+        <path
+          d="M324 32 C350 53 349 136 328 172 S274 230 245 234 M164 104 C82 118 6 146 8 176 S63 228 69 246 M246 296 C288 300 332 322 290 334 S169 329 140 329"
+        ></path>
+      </svg>
+      <span class="node node-a"></span>
+      <span class="node node-b"></span>
+      <span class="node node-c"></span>
+      <span class="node node-d"></span>
+      <span class="node node-e"></span>
+    </div>
+
+    <p class="label label-passengers">Passengers</p>
+    <p class="label label-channels">Digital channels</p>
+    <p class="label label-operations">Operations</p>
+
+    <div
+      class="sample"
+      role="img"
+      aria-label="Illustrative, non-interactive flight search interface"
+    >
+      <div class="sample-route">
+        <span>
+          <span class="caption">From</span>
+          <strong>Origin</strong>
+        </span>
+        <span class="swap" aria-hidden="true">⇄</span>
+        <span>
+          <span class="caption">To</span>
+          <strong>Destination</strong>
+        </span>
+      </div>
+      <div class="sample-meta">
+        <span>Round trip</span>
+        <span>Dates</span>
+        <span class="search" aria-hidden="true"><i></i></span>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: var(--space-4);
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--page-max) + 2 * var(--page-margin));
+    margin-inline: auto;
+    padding: var(--space-4) var(--page-margin) var(--space-6);
+    overflow: hidden;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 5;
+  }
+
+  .eyebrow {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
   }
 
   h1 {
-    grid-column: 1 / -1;
-    max-width: 14ch;
-    font-size: var(--text-h1);
-    line-height: 0.9;
-    letter-spacing: -0.055em;
+    margin-top: var(--space-3);
+    font-size: clamp(2.35rem, 1.1rem + 6.2vw, 5.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.06em;
   }
 
-  .meta {
-    display: grid;
-    grid-column: 1 / -1;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-  }
-
-  .audience {
-    font-weight: 700;
+  h1 span {
+    display: block;
   }
 
   .description {
     max-width: 36rem;
+    margin-top: var(--space-4);
+    font-size: var(--text-lead);
+    line-height: 1.35;
   }
 
   .actions {
@@ -87,56 +135,76 @@ import ButtonLink from "../components/ButtonLink.astro";
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3) var(--space-4);
-    margin-top: var(--space-2);
+    margin-top: var(--space-4);
   }
 
   .tagline {
+    margin-top: var(--space-4);
     color: var(--color-muted);
     font-size: var(--text-small);
   }
 
-  .stage {
+  .collage {
     position: relative;
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
+    aspect-ratio: 350 / 340;
+    max-width: 48.75rem;
+    margin-inline: auto;
   }
 
-  .interface :global(img),
-  .portrait :global(img) {
+  .passenger,
+  .aircraft {
+    position: absolute;
+    overflow: hidden;
+  }
+
+  .passenger :global(picture),
+  .aircraft :global(picture),
+  .passenger :global(img),
+  .aircraft :global(img) {
     width: 100%;
     height: 100%;
+  }
+
+  .passenger :global(img),
+  .aircraft :global(img) {
     object-fit: cover;
   }
 
-  .interface {
-    width: 100%;
-    aspect-ratio: 16 / 10;
+  .passenger {
+    top: 0;
+    left: 43%;
+    z-index: 2;
+    width: 52%;
+    height: 75%;
   }
 
-  .interface :global(img) {
-    object-position: 62% 55%;
+  .passenger :global(img) {
+    object-position: 50% 28%;
   }
 
-  .portrait {
-    position: relative;
-    z-index: 1;
-    width: 72%;
-    aspect-ratio: 4 / 5;
-    margin-top: -28%;
-    margin-left: auto;
+  .aircraft {
+    top: 64%;
+    left: 0;
+    z-index: 3;
+    width: 68%;
+    height: 34%;
   }
 
-  .portrait :global(img) {
-    object-position: 58% 28%;
+  .aircraft :global(img) {
+    object-position: 52% 52%;
   }
 
   .route {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 4;
     pointer-events: none;
   }
 
   .route svg {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -146,122 +214,266 @@ import ButtonLink from "../components/ButtonLink.astro";
 
   .route path {
     stroke: var(--color-accent);
-    stroke-width: 2;
+    stroke-width: 1.6;
+    stroke-linecap: round;
     vector-effect: non-scaling-stroke;
   }
 
-  .route .dot {
-    stroke-width: 12;
-    stroke-linecap: round;
+  .node {
+    position: absolute;
+    z-index: 4;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-paper);
   }
 
-  .route-wide,
-  .dot-wide {
+  .node-a { top: 7.5%; left: 90.5%; }
+  .node-b { top: 28.5%; left: 45%; }
+  .node-c { top: 67%; left: 17.5%; }
+  .node-d { top: 67%; left: 68%; }
+  .node-e { top: 95%; left: 38%; }
+
+  .route .route-wide,
+  .label {
     display: none;
   }
 
-  @media (min-width: 48rem) {
-    .hero {
-      padding-top: var(--space-5);
+  .sample {
+    position: absolute;
+    top: 32%;
+    left: 0;
+    z-index: 6;
+    width: 57%;
+    padding: 0.75rem 0.8rem 0.7rem;
+    border: 1px solid #e6e1d9;
+    border-radius: 0.5rem;
+    background: #fffefa;
+    box-shadow: 0 0.7rem 1.8rem rgb(34 34 34 / 12%);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+
+  .sample-route {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.4rem;
+    align-items: center;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .caption {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+  }
+
+  .sample-route strong {
+    font-size: 0.875rem;
+    letter-spacing: -0.02em;
+  }
+
+  .swap {
+    color: var(--color-muted);
+  }
+
+  .sample-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .search {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .search i {
+    position: relative;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 50%;
+  }
+
+  .search i::after {
+    content: "";
+    position: absolute;
+    left: 0.32rem;
+    top: 0.32rem;
+    width: 0.32rem;
+    height: 1.5px;
+    background: var(--color-ink);
+    transform: rotate(45deg);
+    transform-origin: left center;
+  }
+
+  @media (min-width: 40rem) and (max-width: 73.74rem) {
+    .aircraft {
+      top: 60%;
+      height: 36%;
     }
 
-    .meta {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      column-gap: var(--grid-gap);
-      align-items: end;
+    .sample {
+      top: 42%;
+      width: 52%;
+      padding: 1rem 1.05rem 0.9rem;
+      font-size: 0.875rem;
     }
 
-    .audience {
-      grid-column: 1 / span 3;
-    }
-
-    .description {
-      grid-column: 4 / span 3;
-      margin: 0;
-    }
-
-    .actions {
-      grid-column: 7 / -1;
-      justify-content: flex-end;
-      margin: 0;
-    }
-
-    .tagline {
-      grid-column: 1 / -1;
-      margin-top: var(--space-3);
-    }
-
-    .interface {
-      width: 74%;
-      aspect-ratio: 16 / 9;
-    }
-
-    .portrait {
-      position: absolute;
-      right: var(--page-margin);
-      bottom: -6%;
-      width: 40%;
-      margin: 0;
+    .sample-route strong {
+      font-size: 1.05rem;
     }
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 73.75rem) {
+    .hero {
+      min-height: 36.875rem;
+      aspect-ratio: 1320 / 756;
+      padding-top: var(--space-4);
+      padding-bottom: var(--space-5);
+    }
+
+    .copy {
+      width: 62%;
+      height: calc(100% - var(--space-4) - var(--space-5));
+    }
+
     h1 {
-      max-width: none;
-      font-size: clamp(4.75rem, 2.4rem + 5.4vw, 7.5rem);
-    }
-
-    .meta {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      margin-top: var(--space-5);
-    }
-
-    .audience {
-      grid-column: 1 / span 3;
+      font-size: clamp(3.5rem, 2.4rem + 2.4vw, 5.75rem);
+      letter-spacing: -0.07em;
     }
 
     .description {
-      grid-column: 4 / span 5;
-      font-size: var(--text-lead);
-      line-height: 1.35;
+      max-width: 34rem;
+      font-size: clamp(1.15rem, 0.85rem + 0.7vw, 1.5rem);
     }
 
-    .actions {
-      grid-column: 9 / -1;
+    .tagline {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 0;
+      margin-top: 0;
     }
 
-    h1 {
-      font-size: clamp(4.25rem, 2rem + 4.8vw, 6.75rem);
-    }
-
-    .stage {
-      margin-top: var(--space-5);
-      min-height: 28rem;
-    }
-
-    .interface {
-      width: 70%;
-      height: 28rem;
+    .collage {
+      position: absolute;
+      inset: var(--space-4) var(--page-margin) var(--space-5);
+      max-width: none;
+      margin: 0;
       aspect-ratio: auto;
+      pointer-events: none;
     }
 
-    .portrait {
-      right: max(var(--page-margin), calc((100vw - var(--page-max)) / 2));
-      top: 2.5rem;
-      bottom: auto;
-      width: min(26rem, 34%);
-      height: 30rem;
-      aspect-ratio: auto;
+    .passenger {
+      top: 0;
+      left: 67.8%;
+      width: 32.2%;
+      height: 70.5%;
     }
 
-    .route-compact,
-    .dot-compact {
+    .aircraft {
+      top: 58%;
+      left: 29%;
+      width: 51.5%;
+      height: 42%;
+    }
+
+    .aircraft :global(img) {
+      object-position: 50% 53%;
+    }
+
+    .route {
+      z-index: 1;
+    }
+
+    .route .route-wide {
+      display: block;
+    }
+
+    .route .route-compact {
       display: none;
     }
 
-    .route-wide,
-    .dot-wide {
-      display: inline;
+    .route path {
+      stroke-width: 1.8;
+    }
+
+    .node {
+      width: 0.6rem;
+      height: 0.6rem;
+    }
+
+    .node-a { top: 15.2%; left: 65.6%; }
+    .node-b { top: 70.8%; left: 13.6%; }
+    .node-c { top: 87.2%; left: 28.4%; }
+    .node-d { top: 90.5%; left: 86.6%; }
+    .node-e { display: none; }
+
+    .label {
+      display: block;
+      position: absolute;
+      z-index: 5;
+      color: var(--color-ink);
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    .label-passengers {
+      top: 14%;
+      right: 34%;
+    }
+
+    .label-channels {
+      top: 70.3%;
+      right: 88%;
+    }
+
+    .label-operations {
+      top: 90.2%;
+      left: 88.8%;
+    }
+
+    .sample {
+      top: 66%;
+      left: 18%;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      width: 38%;
+      padding: 0.95rem 1rem;
+      border-radius: 0.3rem;
+    }
+
+    .sample-route {
+      padding: 0;
+      border: 0;
+    }
+
+    .sample-meta {
+      gap: 1rem;
+      padding: 0 0 0 1rem;
+      border-left: 1px solid var(--color-line);
+      font-size: 0.75rem;
+    }
+
+    .search {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.25rem;
     }
   }
 </style>

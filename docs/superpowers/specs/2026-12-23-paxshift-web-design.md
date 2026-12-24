@@ -1,17 +1,19 @@
 # Web de Paxshift: especificación de diseño
 
 **Fecha:** 23/12/2026
-**Fuente:** `PAXSHIFT_WEB_BRIEF.md` v0.3. Si hay contradicción, prevalece el brief.
+**Fuente:** `PAXSHIFT_WEB_BRIEF.md` v0.4. Si hay contradicción, prevalece el brief.
 **Decisiones aprobadas por Julián:** dirección editorial suiza, stack y arquitectura, plan por fases, CTA secundario "See our services".
 **Aprobado después:** contenido de Business areas, Hero con recurso visual aéreo protagonista, composición abierta para Business areas e inicio de la fase 1.
 **Iteración visual del 23/12/2026, tarde:** Julián aprobó el concepto `docs/reference/paxshift-desktop-concept.png` y entregó un kit de cuatro fotografías ilustrativas. Reemplaza la dirección visual monocromática para el header, el Hero y Business areas. Detalle en la sección 4. Instrucciones originales: `docs/reference/CURSOR_PROMPT.md` y `docs/reference/README.md`.
-**Decisión descartada por Julián:** el concepto "One flight, seen from three sides" y el vuelo ficticio. Las tres áreas son ámbitos de intervención de Paxshift. Business areas sigue la dirección editorial "Where we help airlines".
+**Decisión descartada por Julián:** el concepto "One flight, seen from three sides" y el vuelo ficticio. Las tres áreas son ámbitos de intervención de Paxshift. Business areas siguió primero la dirección editorial "Where we help airlines".
+**Referencia del Hero, 23/12/2026, noche:** `docs/reference/hero/`. Compone el titular editorial a la izquierda, el retrato arriba a la derecha, el avión superpuesto y un fragmento ilustrativo de búsqueda. Business areas, el copy aprobado y la arquitectura no cambian. Julián dio el avance visual el 23/12/2026.
+**V1 editorial, 23/12/2026, noche:** Julián aprobó la dirección visual actual y pidió una actualización transversal del copy. La audiencia pasa a aerolíneas y agencias de viajes. La dirección visual, las fotografías y la estructura del sitio se conservan, salvo ajustes de composición que exija la longitud del nuevo copy. No se implementa la exploración cinematográfica.
 
 ## 1. Objetivo
 
-Un sitio comercial estático, en inglés, que presente a Paxshift como socio de diseño y desarrollo de websites y web applications para aerolíneas, y que lleve a una conversación por email o LinkedIn.
+Un sitio comercial estático, en inglés, que presente a Paxshift como socio de diseño y desarrollo de websites y web applications para aerolíneas y agencias de viajes, y que lleve a una conversación por email o LinkedIn.
 
-Fuera de alcance: backend, formulario, CMS, analítica, multilingüe, oferta para agencias, productos propios y despliegue.
+Fuera de alcance: backend, formulario, CMS, analítica, multilingüe, productos propios, despliegue y exploración cinematográfica.
 
 ## 2. Stack
 
@@ -78,10 +80,13 @@ Navegación: Services, Experience, How we work y el CTA "Let's talk", que lleva 
 
 | Archivo | Uso | Texto alternativo |
 |---|---|---|
-| `hero-airline-agent.png` | Hero | Airline staff member using a tablet in an airport terminal |
+| `hero-passenger.png` | Hero | A traveler looking toward the departure area in an airport terminal |
+| `hero-aircraft.png` | Hero | An aircraft at an airport gate with ground service equipment |
 | `online-sales-booking.png` | Online sales & booking | Traveller searching for flights on a laptop |
-| `passenger-self-service.png` | Passenger self-service | Passenger checking her phone in an airport terminal |
-| `airline-operations.png` | Airline operations | Customer service agent working on an operations dashboard |
+| `passenger-self-service.png` | Customer self-service | Passenger checking her phone in an airport terminal |
+| `airline-operations.png` | Travel operations | Customer service agent working on an operations dashboard |
+| `capabilities-team.png` | Capabilities | Two colleagues reviewing a website on a laptop in an airport terminal |
+| `experience-check-in.png` | Experience | An airline agent assisting a passenger at a check-in counter |
 
 - **Logo:** el del mockup es una aproximación, no un activo de marca. Hasta recibir el original, el header usa el wordmark "Paxshift" en texto.
 
@@ -91,14 +96,14 @@ Wordmark a la izquierda; Services, Experience, How we work y "Let's talk" agrupa
 
 ### Hero
 
-Revisión del 23/12/2026, noche: se abandona la composición de dos columnas. El Hero recupera la escala editorial de la referencia tipográfica suiza.
+Referencia: `docs/reference/hero/hero-desktop-concept.png` y `hero-mobile-concept.png`. El HTML de esa carpeta es una guía aproximada, no el sitio.
 
-- **Escritorio:** el H1 ocupa el ancho completo. Debajo, en una fila, van la audiencia, la descripción, los CTA y el tagline. Las fotografías van debajo, no al costado del texto.
-- **Fotografías:** la foto horizontal de la laptop con interfaz ilustrativa y el retrato vertical se superponen. El retrato conserva rostro, manos y tablet.
-- **Móvil:** composición propia. Primero el texto y los CTA; después la interfaz a todo el ancho y el retrato superpuesto sobre su borde inferior.
-- **Línea coral:** recorre las fotografías y las conecta. SVG con `aria-hidden`, sin eventos de puntero. No cruza el texto.
-- **Copy:** se mantiene íntegro el copy comercial aprobado.
-- **Carga:** `<Picture>` en AVIF y WebP. El retrato usa `priority`.
+- **Copy:** el de la sección 4.2 del brief v0.4. Eyebrow: "Digital design & development for air travel". H1: "Better digital channels for air travel." Descripción: "We design and build websites and web applications for airlines and travel agencies, supporting online sales, customer self-service and everyday operations." Conserva "Let's talk", "See our services" y el tagline. El eyebrow va encima del H1.
+- **Escritorio:** titular enorme a la izquierda; retrato arriba a la derecha; avión abajo, superpuesto al retrato; fragmento compacto de búsqueda entre el texto y las fotos. El CTA del header sigue siendo el enlace subrayado existente.
+- **Móvil y tablet:** primero el texto y los CTA; después un collage independiente con retrato, fragmento de interfaz y avión.
+- **Interfaz ilustrativa:** no es interactiva. `role="img"` y la descripción "Illustrative, non-interactive flight search interface". Origen y destino son genéricos.
+- **Línea coral:** SVG decorativo, con nodos, oculto para tecnologías de asistencia. Conecta el collage sin cruzar el rostro, el texto ni los controles de la interfaz de muestra. Recorridos distintos para escritorio y para anchos menores.
+- **Carga:** `<Picture>` en AVIF y WebP. El retrato usa `priority`. Las fotos de Business areas no se reutilizan en el Hero.
 
 ### Color
 
@@ -112,16 +117,16 @@ Revisión del 23/12/2026, noche: se abandona la composición de dos columnas. El
 
 El coral del mockup con texto blanco da 3,05:1 y no cumple AA. El CTA principal usa texto negro sobre coral (6,2:1). El coral nunca se usa para texto sobre marfil. Si llegan tokens oficiales de marca, reemplazan a estos.
 
-### Business areas: "Where we help airlines"
+### Business areas: "Where we help travel businesses"
 
-**Función:** que un decisor reconozca su área y entienda qué puede encargarle a Paxshift.
+**Función:** que un decisor de una aerolínea o de una agencia de viajes reconozca su área y entienda qué puede encargarle a Paxshift.
 
 Cada área tiene los mismos cuatro elementos, en este orden:
 
 1. **Área:** el encabezado del brief, como H3.
-2. **Equipos:** a quién le resulta relevante dentro de la aerolínea.
-3. **Propuesta:** el texto de apoyo del brief, sin cambios.
-4. **Trabajo:** tres ejemplos concretos de lo que Paxshift diseña y desarrolla en esa área.
+2. **Equipos:** a quién le resulta relevante. Los rótulos de equipos se conservan porque aplican a ambos tipos de organización.
+3. **Propuesta:** el texto de apoyo del brief, adaptado para aerolíneas y agencias.
+4. **Trabajo:** tres ejemplos concretos de lo que Paxshift diseña y desarrolla en esa área. Se conservan los ejemplos de la industria aérea.
 
 **Composición según el concepto aprobado:** en escritorio, cada área es una fila con la fotografía a la izquierda, el área, sus equipos y su propuesta en el centro, y los ejemplos a la derecha. En móvil, la fotografía encabeza cada área a todo el ancho. Las fotos se cargan de forma diferida. Criterios, en orden:
 
@@ -131,6 +136,29 @@ Cada área tiene los mismos cuatro elementos, en este orden:
 
 - Las áreas no son enlaces: no existen páginas de detalle.
 - Business areas responde dónde ayuda Paxshift. Capabilities, a continuación, responde qué servicios presta.
+
+### Capabilities
+
+Continúa Services, sin ancla propia. H2: "Designed for travel. Built for your business." Tres capacidades, en el orden del brief, cada una con H3 y el texto de apoyo. El copy de web applications habla de customer journeys y travel workflows. Composición editorial aprobada el 23/12/2026: en escritorio, el titular y la fotografía `capabilities-team.png` ocupan la izquierda y las tres capacidades se apilan a la derecha, separadas por líneas. Una línea coral decorativa une la fotografía con la tercera capacidad. En tablet y móvil: titular, fotografía, línea compacta y capacidades apiladas. Sin enlaces. No reutiliza las fotos de Business areas.
+
+### Experience
+
+Ancla `#experience`. H2: "We understand air travel from the inside." El texto de apoyo del brief conserva la experiencia previa en software y sistemas de aerolíneas. Dos ámbitos de trayectoria profesional, aprobados el 23/12/2026:
+
+| Ámbito | Apoyo |
+|---|---|
+| Airline passenger services | Booking, manage booking and check-in. |
+| Airline systems & operations | Reservation systems and operational tools. |
+
+Atribución exacta: "This experience comes from our team members' previous roles. It does not represent Paxshift client work." Fotografía `experience-check-in.png` con el rótulo "Illustrative image." En escritorio, el texto va a la izquierda y la foto a la derecha. En tablet y móvil, el texto precede a la foto. Esos ámbitos describen roles previos del equipo; no son clientes, casos ni un PSS de Paxshift. KIU Systems no se menciona.
+
+### How we work
+
+Ancla `#how-we-work`. H2: "Built together." El texto de apoyo del brief y una lista ordenada de tres pasos, con el copy de la sección 5. En escritorio, el encabezado y el apoyo van en una fila y los pasos en tres columnas. En tablet y móvil, todo se apila. Experience va antes de esta sección. El espacio vertical se ajusta para relacionarla con Experience, sin cambiar los tres pasos ni su copy.
+
+### Contact
+
+Ancla `#contact`. Único bloque a color pleno, fondo ink. H2: "Let's talk about your next digital project." y el apoyo del brief. Sin formulario. Los CTA "Email us" y "Connect on LinkedIn" se renderizan solo cuando `site.contact` tiene un email o una URL verificados. Un destino vacío no se muestra. El email, si existe, también aparece como texto visible.
 
 ### Requisitos permanentes de las imágenes
 
@@ -147,31 +175,44 @@ Toda imagen publicada se relaciona con la industria aérea, tiene derechos de us
 
 ## 5. Copy
 
-Se usa el copy de la sección 4.2 del brief sin cambios, salvo "See our services" en lugar de "Explore our work".
+Se usa el copy de la sección 4.2 del brief v0.4, salvo "See our services" en lugar de "Explore our work".
 
-Textos nuevos. Julián aprobó los de Business areas como propuesta comercial inicial; el resto queda **a validar**:
+Textos de la V1 editorial. Julián aprobó la dirección visual y pidió esta ampliación de audiencia el 23/12/2026:
 
 | Lugar | Texto |
 |---|---|
-| Business areas, H2 | Where we help airlines |
+| Hero, eyebrow | Digital design & development for air travel |
+| Hero, H1 | Better digital channels for air travel. |
+| Hero, descripción | We design and build websites and web applications for airlines and travel agencies, supporting online sales, customer self-service and everyday operations. |
+| Business areas, H2 | Where we help travel businesses |
 | Business areas, apoyo | We design and build websites and web applications for the teams that sell, serve and operate. |
+| Online sales & booking, apoyo | Design clearer search, booking and purchase experiences aligned with how your airline or travel agency sells. |
 | Online sales & booking, equipos | For commercial and e-commerce teams |
 | Online sales & booking, trabajo | Flight search and booking flows / Fare and ancillary presentation / Destination and campaign pages |
-| Passenger self-service, equipos | For digital channel and customer experience teams |
-| Passenger self-service, trabajo | Manage-booking journeys / Check-in experiences / Travel information and service updates |
-| Airline operations, equipos | For operations and customer service teams |
-| Airline operations, trabajo | Staff-facing web applications / Operational dashboards / Customer service tools |
+| Customer self-service, apoyo | Make it easier for customers to manage their journeys, access information and complete common tasks. |
+| Customer self-service, equipos | For digital channel and customer experience teams |
+| Customer self-service, trabajo | Manage-booking journeys / Check-in experiences / Travel information and service updates |
+| Travel operations, apoyo | Build web applications that help airline and agency teams work with the right information and simpler workflows. |
+| Travel operations, equipos | For operations and customer service teams |
+| Travel operations, trabajo | Staff-facing web applications / Operational dashboards / Customer service tools |
+| Capabilities, H2 | Designed for travel. Built for your business. |
+| Capabilities, web applications | Tools and interfaces shaped around customer journeys, business rules and travel workflows. |
+| Experience, H2 | We understand air travel from the inside. |
 | Paso 1, Understand the challenge | We start with your commercial goals, the people involved and the systems already in place. |
 | Paso 2, Design the solution | We agree on priorities and shape the experience with your team. |
 | Paso 3, Build and refine | We develop within the agreed scope and refine with your team's feedback. |
+| Experience, ámbito 1 | Airline passenger services — Booking, manage booking and check-in. |
+| Experience, ámbito 2 | Airline systems & operations — Reservation systems and operational tools. |
 | Experience, atribución | This experience comes from our team members' previous roles. It does not represent Paxshift client work. |
+| Experience, rótulo | Illustrative image. |
+| Contact, H2 | Let's talk about your next digital project. |
 | 404 | This page doesn't exist. / Go to the home page |
-| Título de la página | Paxshift \| Digital design & development for airlines |
-| Descripción | Paxshift designs and builds websites and web applications for airlines, supporting online sales, passenger self-service and everyday operations. |
+| Título de la página | Paxshift \| Digital design & development for air travel |
+| Descripción | Paxshift designs and builds websites and web applications for airlines and travel agencies, supporting online sales, customer self-service and everyday operations. |
 
 Los ejemplos de trabajo describen el diseño y desarrollo de interfaces y aplicaciones web. No implican proveer un motor de reservas o un PSS, ni garantizar integraciones con sistemas core. Tampoco se presentan como proyectos ya realizados.
 
-KIU Systems no se menciona hasta tener autorización explícita. Experience funciona solo con texto; los ejemplos se agregan únicamente si están autorizados y rotulados.
+KIU Systems no se menciona hasta tener autorización explícita. Los ejemplos de trabajo previo se agregan únicamente si están autorizados y rotulados.
 
 ## 6. Datos faltantes
 
@@ -192,3 +233,5 @@ KIU Systems no se menciona hasta tener autorización explícita. Experience func
 - El HTML publicado declara `lang="en"` y no incluye JavaScript propio.
 - `npm run check` y `npm run build` terminan sin errores.
 - Se cumplen además los criterios de la sección 7 del brief.
+- El copy público y los metadatos nombran a aerolíneas y agencias de viajes, y no limitan la audiencia a aerolíneas.
+- Experience conserva la experiencia previa en software de aerolíneas y la atribución de que no representa trabajo de clientes de Paxshift.
