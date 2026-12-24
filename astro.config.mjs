@@ -1,6 +1,10 @@
 import { defineConfig, fontProviders } from "astro/config";
 
+const githubPages = process.env.GITHUB_ACTIONS === "true";
+
 export default defineConfig({
+  site: "https://julianvera.github.io",
+  base: githubPages ? "/paxshift_02" : "/",
   fonts: [
     {
       provider: fontProviders.fontsource(),
